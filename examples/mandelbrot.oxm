@@ -1,0 +1,27 @@
+; Mandelbrot set — simple test
+; Print some patterns to test I/O
+
+LDI R1, 10       ; count
+
+loop:
+    PRTI R1       ; print counter
+    LDI R2, 32
+    PRTC R2       ; space
+    DEC R1
+    MOV R0, R1
+    JNZ loop      ; if counter != 0, loop
+
+LDI R2, 10
+PRTC R2          ; newline
+
+LDI R1, 5
+star_loop:
+    LDI R2, 42
+    PRTC R2       ; print '*'
+    DEC R1
+    MOV R0, R1
+    JNZ star_loop
+
+LDI R2, 10
+PRTC R2
+HALT

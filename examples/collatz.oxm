@@ -1,0 +1,38 @@
+; Collatz conjecture
+; For starting value in R3, prints sequence until 1
+
+LDI R3, 23       ; starting number
+LDI R6, 1        ; constant 1
+LDI R7, 2        ; constant 2
+LDI R8, 3        ; constant 3
+
+loop:
+    MOV R0, R3
+    PRTI R0
+    LDI R4, 32
+    PRTC R4       ; space
+    
+    ; Check if R3 == 1
+    CMPE R5, R3, R6  ; R5 = (R3 == 1) ? 1 : 0
+    MOV R0, R5
+    JNZ done        ; if R3 == 1, done
+    
+    ; Check if even (R3 & 1 == 0)
+    AND R5, R3, R6
+    MOV R0, R5
+    JNZ odd_case    ; if odd, go to odd handler
+    
+    ; Even: n / 2
+    DIV R3, R3, R7
+    JMP loop
+    
+odd_case:
+    ; Odd: 3n + 1
+    MUL R5, R3, R8
+    ADD R3, R5, R6
+    JMP loop
+
+done:
+    LDI R2, 10
+    PRTC R2
+    HALT

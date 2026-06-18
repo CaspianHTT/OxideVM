@@ -1,0 +1,14 @@
+[package]
+name = "oxidevm"
+version = "0.2.0"
+edition = "2021"
+description = "A register-based bytecode virtual machine in Rust. Custom ISA, assembler, JIT compiler, and REPL."
+
+[dependencies]
+# Minimal dependencies — biar keliatan handmade
+# No regex, no clap, no serde — pure Rust stdlib
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1

@@ -1,0 +1,18 @@
+; Fibonacci sequence
+; Prints first 20 Fibonacci numbers
+
+LDI R1, 0        ; a = 0
+LDI R2, 1        ; b = 1
+LDI R3, 20       ; counter
+
+loop:
+    PRTI R1       ; print a
+    LDI R4, 32
+    PRTC R4       ; print space
+    ADD R4, R1, R2  ; next = a + b
+    MOV R1, R2
+    MOV R2, R4
+    DEC R3
+    MOV R0, R3     ; copy counter to R0 for JNZ check
+    JNZ loop      ; if counter != 0, loop
+HALT

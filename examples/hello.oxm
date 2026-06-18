@@ -1,0 +1,19 @@
+; Hello World for OxideVM
+; Store "Hello" string in memory and print it
+
+LDI R1, 72       ; 'H'
+STB R1, R0, 0
+LDI R1, 101      ; 'e'
+STB R1, R0, 1
+LDI R1, 108      ; 'l'
+STB R1, R0, 2
+LDI R1, 108      ; 'l'
+STB R1, R0, 3
+LDI R1, 111      ; 'o'
+STB R1, R0, 4
+LDI R1, 10       ; newline
+STB R1, R0, 5
+STB R0, R0, 6    ; null terminator
+
+PRTS R0          ; print string at address 0
+HALT

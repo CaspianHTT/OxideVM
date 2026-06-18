@@ -1,0 +1,10 @@
+; Simple countdown test
+LDI R1, 5
+loop:
+    PRTI R1
+    LDI R2, 32
+    PRTC R2
+    DEC R1
+    MOV R0, R1
+    JNZ loop
+HALT

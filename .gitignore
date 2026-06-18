@@ -1,0 +1,11 @@
+target/
+*.o
+*.bc
+*.ptx
+examples/*.oxb
+**/*.rs.bk
+Cargo.lock
+.vscode/
+.idea/
+*~
+.DS_Store
